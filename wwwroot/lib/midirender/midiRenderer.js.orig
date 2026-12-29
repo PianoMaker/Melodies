@@ -1,4 +1,4 @@
-<<<<<<< HEAD
+п»ї<<<<<< HEAD
 // midiRenderer.js
 
 
@@ -25,7 +25,7 @@
 function drawScore(file, ELEMENT_FOR_RENDERING, ELEMENT_FOR_COMMENTS, GENERALWIDTH = 1200, HEIGHT = 170, TOPPADDING = 20, BARWIDTH = 250, CLEFZONE = 60, Xmargin = 10) {
     console.log("refresh score is running");
 =======
-// виведення нот
+// РІРёРІРµРґРµРЅРЅСЏ РЅРѕС‚
 function refreshScore(file, ELEMENT_FOR_RENDERING, ELEMENT_FOR_COMMENTS, GENERALWIDTH = 1200, HEIGHT = 170, BARWIDTH = 250, TOPPADDING = 10, CLEFZONE = 60, Xmargin = 10) {
     console.log(`refresh score is running, file:`,   `
         GENERALWIDTH: ${GENERALWIDTH}, HEIGHT: ${HEIGHT}, BARWIDTH: ${BARWIDTH}`);
@@ -47,21 +47,21 @@ function refreshScore(file, ELEMENT_FOR_RENDERING, ELEMENT_FOR_COMMENTS, GENERAL
             var GENERALHEIGHT = 170;
 
             try {
-                renderMidiFileToNotation(uint8, ELEMENT_FOR_RENDERING, GENERALWIDTH, HEIGHT, TOPPADDING, BARWIDTH, CLEFZONE, Xmargin); // ноти , GENERALWIDTH, HEIGHT, TOPPADDING, BARWIDTH, CLEFZONE, Xmargin
+                renderMidiFileToNotation(uint8, ELEMENT_FOR_RENDERING, GENERALWIDTH, HEIGHT, TOPPADDING, BARWIDTH, CLEFZONE, Xmargin); // РЅРѕС‚Рё , GENERALWIDTH, HEIGHT, TOPPADDING, BARWIDTH, CLEFZONE, Xmargin
 =======
             const midiFile = new MIDIFile(arrayBuffer);
             const midiEvents = midiFile.getMidiEvents();
             const ticksPerBeat = midiFile.header.getTicksPerBeat();
 
-            // Перевірка наявності EndTrack
+            // РџРµСЂРµРІС–СЂРєР° РЅР°СЏРІРЅРѕСЃС‚С– EndTrack
             ensureEndEvent(midiEvents);
 
-            //обчислення кількості тактів
+            //РѕР±С‡РёСЃР»РµРЅРЅСЏ РєС–Р»СЊРєРѕСЃС‚С– С‚Р°РєС‚С–РІ
             measuresLength = getMeasureCount(midiEvents, ticksPerBeat)
             measuresPerStave = GENERALWIDTH / BARWIDTH
             console.log(`length: ${measuresLength} measures`)
 
-            //обчислення висоти
+            //РѕР±С‡РёСЃР»РµРЅРЅСЏ РІРёСЃРѕС‚Рё
             const GENERALHEIGHT = calculateRequiredHeight(
                 measuresLength,
                 GENERALWIDTH,
@@ -73,7 +73,7 @@ function refreshScore(file, ELEMENT_FOR_RENDERING, ELEMENT_FOR_COMMENTS, GENERAL
             );
 
             try {
-                renderMidiFileToNotation(midiFile, midiEvents, ticksPerBeat, ELEMENT_FOR_RENDERING, GENERALWIDTH, GENERALHEIGHT, HEIGHT, TOPPADDING, BARWIDTH); // ноти , GENERALWIDTH, HEIGHT, TOPPADDING, BARWIDTH, CLEFZONE, Xmargin
+                renderMidiFileToNotation(midiFile, midiEvents, ticksPerBeat, ELEMENT_FOR_RENDERING, GENERALWIDTH, GENERALHEIGHT, HEIGHT, TOPPADDING, BARWIDTH); // РЅРѕС‚Рё , GENERALWIDTH, HEIGHT, TOPPADDING, BARWIDTH, CLEFZONE, Xmargin
 >>>>>>> mastererror
                 const svg = notationDiv.querySelector("svg");
                 if (svg) {
@@ -96,7 +96,7 @@ function refreshScore(file, ELEMENT_FOR_RENDERING, ELEMENT_FOR_COMMENTS, GENERAL
 function renderMidiFileToNotation(uint8, ELEMENT_FOR_RENDERING, GENERALWIDTH, HEIGHT = 170, TOPPADDING = 20, BARWIDTH = 250, CLEFZONE = 60, Xmargin = 10) {
 =======
 
-///РЕНДЕР НОТ
+///Р Р•РќР”Р•Р  РќРћРў
 function renderMidiFileToNotation(midiFile, midiEvents, ticksPerBeat, ELEMENT_FOR_RENDERING, GENERALWIDTH, GENERALHEIGHT, HEIGHT = 170, TOPPADDING = 20, BARWIDTH = 250, CLEFZONE = 60, Xmargin = 10) {
 >>>>>>> mastererror
     if (!ELEMENT_FOR_RENDERING) {
@@ -104,13 +104,13 @@ function renderMidiFileToNotation(midiFile, midiEvents, ticksPerBeat, ELEMENT_FO
     }
 
 <<<<<<< HEAD
-    // Парсимо MIDI-файл
+    // РџР°СЂСЃРёРјРѕ MIDI-С„Р°Р№Р»
     let midiData = MidiParser.Uint8(uint8);
 
     // ticksPerBeat
-    let ticksPerBeat = Array.isArray(midiData.timeDivision) ? 480 : midiData.timeDivision; // 480 - дефолт
+    let ticksPerBeat = Array.isArray(midiData.timeDivision) ? 480 : midiData.timeDivision; // 480 - РґРµС„РѕР»С‚
 
-    // Збираємо всі події з усіх треків
+    // Р—Р±РёСЂР°С”РјРѕ РІСЃС– РїРѕРґС–С— Р· СѓСЃС–С… С‚СЂРµРєС–РІ
     let midiEvents = [];
     midiData.track.forEach(track => {
         if (Array.isArray(track.event)) {
@@ -129,7 +129,7 @@ function renderMidiFileToNotation(midiFile, midiEvents, ticksPerBeat, ELEMENT_FO
 
 
 <<<<<<< HEAD
-    // Додаємо поле absTime для кожної події (накопичення deltaTime)
+    // Р”РѕРґР°С”РјРѕ РїРѕР»Рµ absTime РґР»СЏ РєРѕР¶РЅРѕС— РїРѕРґС–С— (РЅР°РєРѕРїРёС‡РµРЅРЅСЏ deltaTime)
     let absTime = 0;
     midiEvents.forEach(event => {
         absTime += event.deltaTime || 0;
@@ -142,7 +142,7 @@ function renderMidiFileToNotation(midiFile, midiEvents, ticksPerBeat, ELEMENT_FO
     const { numerator, denominator, ticksPerMeasure } = getTimeSignatureAndTicksPerMeasure(midiFile);
 >>>>>>> mastererror
 
-    // Розбивка на такти
+    // Р РѕР·Р±РёРІРєР° РЅР° С‚Р°РєС‚Рё
     const measures = splitEventsIntoMeasures(midiEvents, ticksPerBeat);
     GENERALHEIGHT = calculateRequiredHeight(measures.length, GENERALWIDTH, BARWIDTH, HEIGHT, TOPPADDING, CLEFZONE, Xmargin);
 
@@ -168,7 +168,7 @@ function renderMeasures(measures, ticksPerBeat, score, context, Xmargin, TOPPADD
     let Yposition = TOPPADDING;
     let thresholdGap = ticksPerBeat / 8;
 
-    // Початковий розмір такту (за замовчуванням 4/4)
+    // РџРѕС‡Р°С‚РєРѕРІРёР№ СЂРѕР·РјС–СЂ С‚Р°РєС‚Сѓ (Р·Р° Р·Р°РјРѕРІС‡СѓРІР°РЅРЅСЏРј 4/4)
     let currentNumerator = 4;
     let currentDenominator = 4;
 
@@ -206,7 +206,7 @@ function renderMeasures(measures, ticksPerBeat, ticksPerMeasure, score, context,
         let STAVE_WIDTH = getStaveWidth(BARWIDTH, index, CLEFZONE);
 >>>>>>> mastererror
 
-        // Намалювали нотний стан
+        // РќР°РјР°Р»СЋРІР°Р»Рё РЅРѕС‚РЅРёР№ СЃС‚Р°РЅ
         const stave = new Vex.Flow.Stave(Xposition, Yposition, STAVE_WIDTH);
         if (index === 0) {
             stave.addClef("treble").addTimeSignature(`${currentNumerator}/${currentDenominator}`);
@@ -223,18 +223,18 @@ function renderMeasures(measures, ticksPerBeat, ticksPerMeasure, score, context,
 
         measure.forEach((event, idx) => {
 =======
-        let lastNoteOffTime = 0; // Відстежуємо час останньої події NoteOff
+        let lastNoteOffTime = 0; // Р’С–РґСЃС‚РµР¶СѓС”РјРѕ С‡Р°СЃ РѕСЃС‚Р°РЅРЅСЊРѕС— РїРѕРґС–С— NoteOff
         let lastNoteOnTime = -1;
 
-        //Додаємо ноти з попереднього такту якщо є
+        //Р”РѕРґР°С”РјРѕ РЅРѕС‚Рё Р· РїРѕРїРµСЂРµРґРЅСЊРѕРіРѕ С‚Р°РєС‚Сѓ СЏРєС‰Рѕ С”
         AddNotesFromPreviousBar(activeNotes, measure);
 
 
-        // Обробка подій для кожного такту
+        // РћР±СЂРѕР±РєР° РїРѕРґС–Р№ РґР»СЏ РєРѕР¶РЅРѕРіРѕ С‚Р°РєС‚Сѓ
         measureWithAbsTime.forEach((event, index) => {
 
 
-            //якщо подія NoteOn
+            //СЏРєС‰Рѕ РїРѕРґС–СЏ NoteOn
             if (event.subtype === MIDIEvents.EVENT_MIDI_NOTE_ON) {
 >>>>>>> mastererror
 
@@ -249,14 +249,14 @@ function renderMeasures(measures, ticksPerBeat, ticksPerMeasure, score, context,
                 if (event.absTime == lastNoteOnTime) {
                     console.log(`NoteOn coincides with previous NoteOn: ${event.absTime}`);
                 }
-                activeNotes[event.data[0]] = event.absTime; // event.data[0] — номер ноти
+                activeNotes[event.data[0]] = event.absTime; // event.data[0] вЂ” РЅРѕРјРµСЂ РЅРѕС‚Рё
                 lastNoteOnTime = event.absTime;
 <<<<<<< HEAD
             } else if (event.type === 0x8 || (event.type === 0x9 && event.data && event.data[1] === 0)) { // Note Off
                 const startTime = activeNotes[event.data[0]];
 =======
             }
-                // якщо NoteOff
+                // СЏРєС‰Рѕ NoteOff
             else if (event.subtype === MIDIEvents.EVENT_MIDI_NOTE_OFF) {
                 const startTime = activeNotes[event.param1];
 >>>>>>> mastererror
@@ -295,14 +295,14 @@ function renderMeasures(measures, ticksPerBeat, ticksPerMeasure, score, context,
                         const note = processNoteElement(durationCode, key, accidental);
                         notes.push(note);
 
-                        // Додаємо Tie для перенесених нот (тільки якщо це перша нота для pitch у цьому такті)
+                        // Р”РѕРґР°С”РјРѕ Tie РґР»СЏ РїРµСЂРµРЅРµСЃРµРЅРёС… РЅРѕС‚ (С‚С–Р»СЊРєРё СЏРєС‰Рѕ С†Рµ РїРµСЂС€Р° РЅРѕС‚Р° РґР»СЏ pitch Сѓ С†СЊРѕРјСѓ С‚Р°РєС‚С–)
     if (event.absTime === 0 && lastNotesByPitch[pitch]) {
         AddTie(lastNotesByPitch[pitch], ties, note);
-        // Після першої ліги для цього pitch у такті більше не додаємо
+        // РџС–СЃР»СЏ РїРµСЂС€РѕС— Р»С–РіРё РґР»СЏ С†СЊРѕРіРѕ pitch Сѓ С‚Р°РєС‚С– Р±С–Р»СЊС€Рµ РЅРµ РґРѕРґР°С”РјРѕ
         lastNotesByPitch[pitch] = null;
     }
 
-                        // Якщо є попередня нота, додаємо лігу
+                        // РЇРєС‰Рѕ С” РїРѕРїРµСЂРµРґРЅСЏ РЅРѕС‚Р°, РґРѕРґР°С”РјРѕ Р»С–РіСѓ
                         AddTie(previousNote, ties, note);
 
                         previousNote = note;
@@ -318,7 +318,7 @@ function renderMeasures(measures, ticksPerBeat, ticksPerMeasure, score, context,
             }
 
             if (activeNotes) {
-                // Домалювати всі ноти, які залишилися активними до кінця такту
+                // Р”РѕРјР°Р»СЋРІР°С‚Рё РІСЃС– РЅРѕС‚Рё, СЏРєС– Р·Р°Р»РёС€РёР»РёСЃСЏ Р°РєС‚РёРІРЅРёРјРё РґРѕ РєС–РЅС†СЏ С‚Р°РєС‚Сѓ
                 Object.keys(activeNotes).forEach(pitch => {
                     const startTime = activeNotes[pitch];
                     const durationTicks = ticksPerMeasure - startTime;
@@ -340,7 +340,7 @@ function renderMeasures(measures, ticksPerBeat, ticksPerMeasure, score, context,
 
         });
 
-        // Додаємо паузи, якщо такт незаповнений
+        // Р”РѕРґР°С”РјРѕ РїР°СѓР·Рё, СЏРєС‰Рѕ С‚Р°РєС‚ РЅРµР·Р°РїРѕРІРЅРµРЅРёР№
         lastNoteOffTime = addMissingRests(lastNoteOffTime, notes, ticksPerMeasure, thresholdGap, ticksPerBeat);
 
         notes.forEach((note) => {
@@ -350,16 +350,16 @@ function renderMeasures(measures, ticksPerBeat, ticksPerMeasure, score, context,
 <<<<<<< HEAD
 =======
 
-        // Оновити lastNotesByPitch для всіх pitch, які були у цьому такті
+        // РћРЅРѕРІРёС‚Рё lastNotesByPitch РґР»СЏ РІСЃС–С… pitch, СЏРєС– Р±СѓР»Рё Сѓ С†СЊРѕРјСѓ С‚Р°РєС‚С–
         notes.forEach(note => {
-            // Визначаємо pitch для ноти (наприклад, з note.keys[0])
-            // Якщо note.keys[0] == "c/4", pitch = midiNoteFromVexKey(note.keys[0])
-            // Реалізуйте цю функцію відповідно до вашої логіки
+            // Р’РёР·РЅР°С‡Р°С”РјРѕ pitch РґР»СЏ РЅРѕС‚Рё (РЅР°РїСЂРёРєР»Р°Рґ, Р· note.keys[0])
+            // РЇРєС‰Рѕ note.keys[0] == "c/4", pitch = midiNoteFromVexKey(note.keys[0])
+            // Р РµР°Р»С–Р·СѓР№С‚Рµ С†СЋ С„СѓРЅРєС†С–СЋ РІС–РґРїРѕРІС–РґРЅРѕ РґРѕ РІР°С€РѕС— Р»РѕРіС–РєРё
             const pitch = midiNoteFromVexKey(note.keys[0]);
             lastNotesByPitch[pitch] = note;
         });
 
-        //Малюємо тут
+        //РњР°Р»СЋС”РјРѕ С‚СѓС‚
 
 >>>>>>> mastererror
         try {
@@ -379,7 +379,7 @@ function renderMeasures(measures, ticksPerBeat, ticksPerMeasure, score, context,
         Xposition += STAVE_WIDTH;
     });
 
-    // Оновлена функція для додавання пауз з урахуванням ticksPerMeasure
+    // РћРЅРѕРІР»РµРЅР° С„СѓРЅРєС†С–СЏ РґР»СЏ РґРѕРґР°РІР°РЅРЅСЏ РїР°СѓР· Р· СѓСЂР°С…СѓРІР°РЅРЅСЏРј ticksPerMeasure
     function addMissingRests(lastNoteOffTime, notes, ticksPerMeasure, thresholdGap, ticksPerBeat) {
         while (lastNoteOffTime < ticksPerMeasure - thresholdGap) {
             const remainingTicks = ticksPerMeasure - lastNoteOffTime;
@@ -426,15 +426,15 @@ function AddNotesFromPreviousBar(activeNotes, measure) {
 /**
  * getTimeSignature
  * ----------------
- * Визначає розмір такту (чисельник і знаменник) для нотного стану на основі подій першого такту.
+ * Р’РёР·РЅР°С‡Р°С” СЂРѕР·РјС–СЂ С‚Р°РєС‚Сѓ (С‡РёСЃРµР»СЊРЅРёРє С– Р·РЅР°РјРµРЅРЅРёРє) РґР»СЏ РЅРѕС‚РЅРѕРіРѕ СЃС‚Р°РЅСѓ РЅР° РѕСЃРЅРѕРІС– РїРѕРґС–Р№ РїРµСЂС€РѕРіРѕ С‚Р°РєС‚Сѓ.
  *
- * @param {Array} measures - Масив тактів, де кожен такт — це масив MIDI-подій.
- * @returns {Object} Об'єкт з полями numerator (чисельник) і denominator (знаменник) розміру такту.
+ * @param {Array} measures - РњР°СЃРёРІ С‚Р°РєС‚С–РІ, РґРµ РєРѕР¶РµРЅ С‚Р°РєС‚ вЂ” С†Рµ РјР°СЃРёРІ MIDI-РїРѕРґС–Р№.
+ * @returns {Object} РћР±'С”РєС‚ Р· РїРѕР»СЏРјРё numerator (С‡РёСЃРµР»СЊРЅРёРє) С– denominator (Р·РЅР°РјРµРЅРЅРёРє) СЂРѕР·РјС–СЂСѓ С‚Р°РєС‚Сѓ.
  *
- * Логіка:
- * - Перебирає події першого такту (measures[0]).
- * - Якщо знаходить meta-подію типу 0x58 (Time Signature), повертає відповідний розмір такту.
- * - Якщо не знайдено, повертає стандартний розмір 4/4.
+ * Р›РѕРіС–РєР°:
+ * - РџРµСЂРµР±РёСЂР°С” РїРѕРґС–С— РїРµСЂС€РѕРіРѕ С‚Р°РєС‚Сѓ (measures[0]).
+ * - РЇРєС‰Рѕ Р·РЅР°С…РѕРґРёС‚СЊ meta-РїРѕРґС–СЋ С‚РёРїСѓ 0x58 (Time Signature), РїРѕРІРµСЂС‚Р°С” РІС–РґРїРѕРІС–РґРЅРёР№ СЂРѕР·РјС–СЂ С‚Р°РєС‚Сѓ.
+ * - РЇРєС‰Рѕ РЅРµ Р·РЅР°Р№РґРµРЅРѕ, РїРѕРІРµСЂС‚Р°С” СЃС‚Р°РЅРґР°СЂС‚РЅРёР№ СЂРѕР·РјС–СЂ 4/4.
  */
 function getTimeSignature(measures) {
     let numerator = 4, denominator = 4;
@@ -514,10 +514,10 @@ function AddStartRest(index, event, ticksPerBeat, thresholdGap, notes) {
 function processNoteElement(durationCode, key, accidental) {
         console.log(`Processing note with durationCode: ${durationCode}, key: ${key}, accidental: ${accidental}`);
 
-    key = key.replace('/', ''); // випиляти зайве /
+    key = key.replace('/', ''); // РІРёРїРёР»СЏС‚Рё Р·Р°Р№РІРµ /
     const note = createNote(key, durationCode);
 
-    // Додаємо знак альтерації, якщо він є
+    // Р”РѕРґР°С”РјРѕ Р·РЅР°Рє Р°Р»СЊС‚РµСЂР°С†С–С—, СЏРєС‰Рѕ РІС–РЅ С”
     if (note && accidental) {
         note.addAccidental(0, new Vex.Flow.Accidental(accidental));
     }
@@ -546,7 +546,7 @@ function calculateRequiredHeight(measuresCount, GENERALWIDTH, BARWIDTH, HEIGHT, 
 function prepareMidiEvents(arrayBuffer) {
     console.log("Preparing MIDI events from arrayBuffer...");
     let midiEvents = [];
-    // Перетворюємо ArrayBuffer на Uint8Array для MidiParser
+    // РџРµСЂРµС‚РІРѕСЂСЋС”РјРѕ ArrayBuffer РЅР° Uint8Array РґР»СЏ MidiParser
     let uint8 = (arrayBuffer instanceof Uint8Array) ? arrayBuffer : new Uint8Array(arrayBuffer);
     if (typeof MIDIParser !== 'undefined') {
         MIDIParser.parse(uint8, function(obj) {
