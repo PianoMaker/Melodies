@@ -1,9 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Melodies25.Data;
 using Microsoft.AspNetCore.Identity;
 using Melodies25.Models;
 using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc.Razor;
+using System.Xml.Linq;
 
 
 namespace Melodies25
@@ -197,6 +198,53 @@ namespace Melodies25
             app.UseAuthentication();
             app.UseAuthorization();
 
+            app.MapGet("/sitemap.xml", async (
+                HttpContext context,
+                IConfiguration configuration,
+                Melodies25Context db,
+                CancellationToken cancellationToken) =>
+            {
+                var baseUrl = (configuration["Seo:BaseUrl"] ?? $"https://{context.Request.Host}").TrimEnd('/');
+                XNamespace sitemapNamespace = "http://www.sitemaps.org/schemas/sitemap/0.9";
+                var locations = new List<string>
+                {
+                    $"{baseUrl}/",
+                    $"{baseUrl}/Melodies",
+                    $"{baseUrl}/Authors",
+                    $"{baseUrl}/Countries",
+                    $"{baseUrl}/Privacy",
+                    $"{baseUrl}/Privacy.en"
+                };
+
+                var melodyIds = await db.Melody.AsNoTracking()
+                    .Select(melody => melody.ID)
+                    .ToListAsync(cancellationToken);
+                locations.AddRange(melodyIds.Select(id => $"{baseUrl}/Melodies/Details?id={id}"));
+
+                var authorIds = await db.Author.AsNoTracking()
+                    .Select(author => author.ID)
+                    .ToListAsync(cancellationToken);
+                locations.AddRange(authorIds.Select(id => $"{baseUrl}/Authors/Details?id={id}"));
+
+                var countryIds = await db.Country.AsNoTracking()
+                    .Select(country => country.ID)
+                    .ToListAsync(cancellationToken);
+                locations.AddRange(countryIds.Select(id => $"{baseUrl}/Countries/Details?id={id}"));
+
+                var sitemap = new XDocument(new XElement(sitemapNamespace + "urlset",
+                    locations.Distinct(StringComparer.Ordinal).Select(location =>
+                        new XElement(sitemapNamespace + "url",
+                            new XElement(sitemapNamespace + "loc", location)))));
+
+                return Results.Content(sitemap.ToString(SaveOptions.DisableFormatting), "application/xml; charset=utf-8");
+            });
+
+            app.MapGet("/robots.txt", (HttpContext context, IConfiguration configuration) =>
+            {
+                var baseUrl = (configuration["Seo:BaseUrl"] ?? $"https://{context.Request.Host}").TrimEnd('/');
+                var robots = $"User-agent: *\nAllow: /\nDisallow: /Account/\nDisallow: /Admin/\nDisallow: /Melodies/Create\nDisallow: /Melodies/Edit\nDisallow: /Melodies/Delete\nDisallow: /Melodies/Preview\nDisallow: /Authors/Create\nDisallow: /Authors/Edit\nDisallow: /Authors/Delete\nDisallow: /Countries/Create\nDisallow: /Countries/Edit\nDisallow: /Countries/Delete\n\nSitemap: {baseUrl}/sitemap.xml\n";
+                return Results.Text(robots, "text/plain; charset=utf-8");
+            });
             app.MapRazorPages();
 
             // Initialize logging manager (loads loggingsettings.json if present)
