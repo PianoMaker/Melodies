@@ -784,7 +784,9 @@ function handleLettersShortcut(k, e) {
 	// Support Shift + letter → black key (sharp) shortcuts
 	// Mapping: shift+c -> cis, shift+d -> dis, shift+f -> fis, shift+g -> gis, shift+b -> b (A#)
 	if ( e && e.shiftKey) {
-		const sharpMap = { c: 'cis', d: 'dis', f: 'fis', g: 'gis', b: 'b' };
+		const sharpMap = {
+			c: 'cis', d: 'dis', e: 'eis', f: 'fis', g: 'gis', a: 'ais', b: 'h', h: 'his'
+		};
 		const mapped = sharpMap[letter];
 		if (mapped) {
 			try {
@@ -816,7 +818,7 @@ function handleLettersShortcut(k, e) {
 	}
 
 	// Default behaviour for natural (white) keys
-	const allowed = new Set(['c', 'd', 'e', 'f', 'g', 'a', 'b']);
+	const allowed = new Set(['c', 'd', 'e', 'f', 'g', 'a', 'b', 'h']);
 	if (allowed.has(letter)) {
 		try {
 			const btn = document.querySelector(`#pianoroll button[data-key="${letter}"]`);
