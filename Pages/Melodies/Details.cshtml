@@ -1,4 +1,4 @@
-﻿@page
+@page
 @model Melodies25.Pages.Melodies.DetailsModel
 @inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
 
@@ -11,6 +11,13 @@
     var lng = System.Globalization.CultureInfo.CurrentCulture.Name; 
     var authorName = item.Author is not null ? (lng == "en" ? item.Author.NameEn : item.Author.Name) : "";
     var authorSurname = item.Author is not null ? (lng == "en" ? item.Author.SurnameEn : item.Author.Surname) : "";
+    var localizedTitle = lng == "en" && !string.IsNullOrWhiteSpace(item.TitleEn) ? item.TitleEn : item.Title;
+    var localizedDescription = lng == "en" && !string.IsNullOrWhiteSpace(item.DescriptionEn) ? item.DescriptionEn : item.Description;
+    var authorDisplayName = string.Join(" ", new[] { authorName, authorSurname }.Where(value => !string.IsNullOrWhiteSpace(value)));
+    var descriptionParts = new[] { localizedTitle, authorDisplayName, localizedDescription }.Where(value => !string.IsNullOrWhiteSpace(value));
+    var pageDescription = string.Join(" — ", descriptionParts);
+    ViewData["Title"] = localizedTitle;
+    ViewData["Description"] = pageDescription.Length > 300 ? pageDescription[..297] + "..." : pageDescription;
 
     // allow download only for admins/moderators
     var canDownload = User.IsInRole("Administrator") || User.IsInRole("Admin") || User.IsInRole("Moderator");

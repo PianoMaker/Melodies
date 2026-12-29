@@ -1,7 +1,18 @@
-﻿@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@inject Microsoft.AspNetCore.Mvc.Localization.IViewLocalizer Localizer
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
 @{
     var currentPage = Context.Request.Path.Value ?? "";
     var currentCulture = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+    var canonicalBaseUrl = (Configuration["Seo:BaseUrl"] ?? $"https://{Context.Request.Host}").TrimEnd('/');
+    var canonicalPath = string.IsNullOrEmpty(currentPage) ? "/" : currentPage;
+    var contentId = Context.Request.Query["id"].ToString();
+    if (!string.IsNullOrWhiteSpace(contentId)) canonicalPath += "?id=" + Uri.EscapeDataString(contentId);
+    var canonicalUrl = canonicalBaseUrl + canonicalPath;
+    var metaDescription = ViewData["Description"]?.ToString() ?? (currentCulture == "en"
+        ? "Explore melodies, musical works and composers in the Melodies25 catalog."
+        : "Шукайте мелодії, музичні твори й композиторів у каталозі Melodies25.");
+    var nonIndexablePrefixes = new[] { "/Account", "/Admin", "/Melodies/Create", "/Melodies/Edit", "/Melodies/Delete", "/Melodies/Preview", "/Melodies/Search", "/Authors/Create", "/Authors/Edit", "/Authors/Delete", "/Countries/Create", "/Countries/Edit", "/Countries/Delete" };
+    var shouldNoIndex = nonIndexablePrefixes.Any(prefix => Context.Request.Path.StartsWithSegments(prefix));
 }
 <!DOCTYPE html>
 <html lang="@currentCulture">
@@ -9,6 +20,9 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - Melodies25</title>
+    <meta name="description" content="@metaDescription" />
+    <meta name="robots" content="@(shouldNoIndex ? "noindex, nofollow" : "index, follow")" />
+    <link rel="canonical" href="@canonicalUrl" />
 
     <!--BOOTSTRAP-->
     <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
